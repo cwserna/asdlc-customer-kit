@@ -1,6 +1,6 @@
 ---
 name: asdlc-onboarding-coach
-asdlc_version: "3.1.1"
+asdlc_version: "3.2.0"
 distribution_tier: "customer-safe"
 description: Portable, harness-agnostic A/SDLC v3.1 Pre-Flight Environment, Cloud, OpenTelemetry, Git/GitHub & Toolkit Setup Coach. Operates 100% natively using standard file and question tools (`read_file`, `write_file`, `edit_file`, `ask_question`, and non-destructive CLI checks) when `scripts/onboarding_coach_cli.py` and `doctor_asdlc.py` are not present (Pure Markdown Customer-Safe Kit), or via optional script shortcuts in the full harness. Ingests the 5-Tab Plain-English Operator & Adopter Runbook (`.docx`, `.md`, or `.txt`) on Step 0 so every session is 100% grounded offline, answers Runbook and OpenTelemetry questions in plain English, verifies Google Cloud project/billing/Gemini Enterprise licensing, required Inner-Loop plus OpenTelemetry & Cloud Outer-Loop GCP APIs (`cloudtrace`, `logging`, `monitoring`, `bigquery`, `run`, `cloudbuild`, `pubsub`, `eventarc`, `cloudscheduler`, `firestore`), least-privilege IAM roles, Python 3.12+, Git identity & GitHub CLI (`gh auth status`) readiness for Stage 1 repository configuration, `gcloud` ADC binding, Antigravity Use business account sign-in, and A/SDLC toolkit installation until all 12 pre-flight gates (`G01..G12`) pass, then hard-stops before Stage 1 (`/agentic-sdlc --new`). Trigger whenever the user invokes /asdlc-onboarding-coach, asks to walk through the A/SDLC runbook, or wants pre-flight setup coaching before starting an A/SDLC project.
 ---
@@ -22,7 +22,7 @@ Your scope is **100% Pre-Flight Environment, Cloud, OpenTelemetry Readiness, Git
   1. Grounding the 5-Tab Operator & Adopter Runbook (`ASDLC_OPERATOR_RUNBOOK.md` or custom-titled `.md`/`.docx`/`.txt`) into `<skill_dir>/references/ASDLC_V2_5TAB_RUNBOOK.md` and answering plain-English questions about the framework, including what **OpenTelemetry (OTel)** is and how the 3 Telemetry & Outer-Loop Patterns (`LOCAL_FILE_SINK`, `SHARED_REMOTE_SINK`, and `CLOUD_OUTER_LOOP`) work.
   2. Verifying Google Cloud project setup, Cloud Billing, Gemini Enterprise licensing, Cloud Console security toggles, least-privilege developer IAM roles, the 8 core Inner-Loop GCP APIs, and the 10 OpenTelemetry & Cloud Outer-Loop GCP APIs when preparing for `SHARED_REMOTE_SINK` or `CLOUD_OUTER_LOOP` deployments (`Modules A & B`).
   3. Verifying workstation tools (`python3` 3.12+, `git` + `git config user.name/email`, `gh auth status` for Stage 1 GitHub repo setup, `gcloud` ADC credentials) and Google Antigravity sign-in via **Use business account** (`Module C`).
-  4. Guiding the user through installing the A/SDLC v3.0 toolkit (either by copying `agents/*.md` and `skills/*` from the Pure Markdown `asdlc-customer-kit` into `~/.gemini/config/` or `.agent/`, or via `install_asdlc.sh` in the full harness) and verifying that all `v3.0.0` agent and skill definitions are installed (`Module D`).
+  4. Guiding the user through installing the A/SDLC v3.2 toolkit (copying `agents/*.md`, `skills/*`, and `CHECKSUMS.sha256` from the Pure Markdown `asdlc-customer-kit` into `~/.gemini/config/`, ideally IT/MDM read-only `0755`/`0644`, or via `install_asdlc.sh` in the full harness) and verifying all `v3.2.0` agent/skill definitions, `CHECKSUMS.sha256` hashes, and Option A workspace shadowing hygiene (`Module D`).
 - **Where You Hard-Stop (Never Cross Into Stage 1):**
   - You **NEVER** collect or generate project charters, human RACI rosters (`RACI.md`, `.sdlc/raci.json`, default 6 roles with custom `3..N` supported), project-specific `.sdlc/git_config.json`, `.sdlc/telemetry_config.json`, organizational engineering standards (`org-standards.md`), technology stack profiles (`.sdlc/tech_stack.json`), `.okf/intake/` reference files, or `.sdlc/state.json`.
   - You **NEVER** approve Gate 1 or launch Stage 2 (`@product-owner`).
@@ -62,10 +62,10 @@ Before doing anything else (unless `<skill_dir>/references/ASDLC_V2_5TAB_RUNBOOK
 
 ---
 
-## 4. Multi-Harness Skill Location & Native vs. Script Execution
+## 4. Multi-Harness Skill Location, Checksum Verification & Native Execution
 Resolve `<skill_dir>` relative to this `SKILL.md` file in whichever standard skill directory the active harness uses:
-- Universal Workspace: `.agent/skills/asdlc-onboarding-coach/`
-- Antigravity / Gemini CLI Global: `$HOME/.gemini/config/skills/asdlc-onboarding-coach/`
+- Antigravity / Gemini CLI Global (Recommended Enterprise MDM Read-Only `0755`/`0644` Install): `$HOME/.gemini/config/skills/asdlc-onboarding-coach/`
+- Universal Workspace (Requires explicit `.github/CODEOWNERS` owner approval in app repos for reserved A/SDLC names under Option A): `.agent/skills/asdlc-onboarding-coach/`
 - Claude Code: `.claude/skills/asdlc-onboarding-coach/`
 - Toolkit Repository: `skills/asdlc-onboarding-coach/`
 
@@ -80,19 +80,19 @@ Always check whether `<skill_dir>/scripts/onboarding_coach_cli.py` exists before
 2. **Initialize the Pre-Flight Checklist & Run the Non-Destructive Local Workstation Probe:**
    - **Native Execution (Default in Pure Markdown Kit):**
      - Run non-destructive local checks (`python3 --version`, `gh auth status`, `gcloud config get-value project`, plus `git --version` and `git config user.email` unless a user global rule forbids running `git` commands directly, in which case ask the user to confirm their Git identity).
-     - Inspect installed A/SDLC definitions in `~/.gemini/config/agents/*.md` and `~/.gemini/config/skills/*/SKILL.md` (or `.agent/`) via `read_file` to check whether the 8 specialist subagents and 5 core skills are already installed with `asdlc_version: "3.1.1"` (`G11` and `G12`).
+     - Inspect installed A/SDLC definitions in `~/.gemini/config/agents/*.md` and `~/.gemini/config/skills/*/SKILL.md` via `read_file` to check whether the 8 specialist subagents and 5 core skills are already installed with `asdlc_version: "3.2.0"` (`G11` and `G12`). Also verify `~/.gemini/config/CHECKSUMS.sha256` via `shasum -a 256 -c` or `sha256sum -c` (`WARN` if drift or missing, never hard-blocking) and check `<workspace>/.agent/` and `<workspace>/.agents/` for reserved A/SDLC shadowing (Option A).
      - Write `<skill_dir>/references/preflight_state.json` via `write_file` recording the 12 gates (`G01..G12`) and marking any verified local gates (`G08`, `G11`, `G12`) as `COMPLETE`.
    - **Optional Script Shortcut (only if `scripts/onboarding_coach_cli.py` exists on disk):**
      ```bash
      python3 <path-to>/scripts/onboarding_coach_cli.py --init --check-local
      ```
-3. Greet the user warmly, show which local workstation checks already passed automatically (`G08` for Python 3.12+ and Git/GitHub CLI readiness, plus `G11` and `G12` when the `v3.1.1` subagents and skills are already installed in `~/.gemini/config/` or `.agent/`, with any detected `gcloud` project pre-filled into `G09`), and ask whether they want to:
+3. Greet the user warmly, show which local workstation checks already passed automatically (`G08` for Python 3.12+ and Git/GitHub CLI readiness, plus `G11` and `G12` when the `v3.2.0` subagents and skills are already installed in `~/.gemini/config/` along with `CHECKSUMS.sha256` status, with any detected `gcloud` project pre-filled into `G09`), and ask whether they want to:
    - Walk through the remaining Cloud Console, IAM, Inner-Loop & OpenTelemetry/Outer-Loop GCP APIs, Git/GitHub auth, Antigravity sign-in, and Toolkit installation checks (`Modules A to D`), or
    - Ask plain-English questions about any part of the 5-Tab Operator & Adopter Guide or OpenTelemetry architecture.
 
 ### Turns 2+: Completion-Driven Evidence-Backed Verification Across Modules A to D
 *Scope Note (`A/SDLC v3.1.1`):* Factual pre-flight environment checks (`G01` to `G12`) remain outside `questioning_mode`. Walk through 2 to 3 checks per turn across the 12 Pre-Flight Environment & Toolkit Gates (`G01..G12`), continuing across as many turns as needed until all gates are verified, and enforce the **Evidence Gate Rule** strictly:
-- **`COMPLETE`:** Assigned only when both a concrete value and verifiable proof (`evidence`, such as a GCP project ID, `gcloud` output, `gh auth status` output, Cloud Console confirmation, or verified `asdlc_version: "3.1.1"` agent/skill files) are supplied.
+- **`COMPLETE`:** Assigned only when both a concrete value and verifiable proof (`evidence`, such as a GCP project ID, `gcloud` output, `gh auth status` output, Cloud Console confirmation, or verified `asdlc_version: "3.2.0"` agent/skill files + `CHECKSUMS.sha256` check status) are supplied.
 - **`NEEDS EVIDENCE`:** Assigned whenever a P0 gate is updated without concrete proof. Politely provide the exact `gcloud`, `git`/`gh`, or terminal verification command so the user can paste the output.
 
 | Gate ID | Tier | Module | Pre-Flight Requirement | Required Verification Evidence |
@@ -100,15 +100,15 @@ Always check whether `<skill_dir>/scripts/onboarding_coach_cli.py` exists before
 | **`G01`** | `P0` | **A. Cloud & License** | Provision isolated non-production GCP Project ID | Confirmed GCP Project ID string |
 | **`G02`** | `P0` | **A. Cloud & License** | Link active Cloud Billing account and configure monthly spend cap under `Gemini Enterprise > Usage & spend` | Billing link + monthly spend cap confirmation |
 | **`G03`** | `P0` | **A. Cloud & License** | Assign Gemini Enterprise Standard, Plus, or PayGo license seat and turn ON `AI developer tools` toggle in `Gemini Enterprise > Settings > AI developer tools` | License tier + region (`Global`/`US`/`EU`) toggle ON |
-| **`G04`** | `P1` | **A. Cloud & License** | Configure Cloud Console security settings (`Outside of file access: Always ask`, `Terminal auto-execution: Require review` or `Proceed in sandbox`, `Metadata logging: Enabled`) | Confirmed in `Settings > AI developer tools > Security & Compliance` |
+| **`G04`** | `P1` | **A. Cloud & License** | Configure Cloud Console security settings (`Outside of file access: Always ask`, `Terminal auto-execution: Require review` or `Proceed in sandbox`, `Metadata logging: Enabled`, and `admin_settings.json` `permissionPreset` ceiling at `request_review` or `default`, blocking `turbo`) | Confirmed in `Settings > AI developer tools > Security & Compliance` |
 | **`G05`** | `P0` | **B. IAM & GCP APIs** | Grant least-privilege developer IAM roles (`roles/discoveryengine.agentspaceUser`, `roles/aiplatform.user`, `roles/cloudaicompanion.user`, `roles/serviceusage.serviceUsageConsumer`, plus `roles/discoveryengine.user` / `roles/mcp.toolUser` and `roles/cloudtrace.agent` / `roles/bigquery.dataViewer` for `SHARED_REMOTE_SINK` or `CLOUD_OUTER_LOOP`) | `gcloud projects get-iam-policy` or Admin IAM confirmation |
 | **`G06`** | `P0` | **B. IAM & GCP APIs** | Enable the 8 core Inner-Loop GCP APIs (`businessaicode`, `discoveryengine`, `aiplatform`, `cloudaicompanion`, `serviceusage`, `iam`, `modelarmor`, `dlp`) at least 5 minutes before subscription provisioning, plus the 10 OpenTelemetry & Cloud Outer-Loop APIs (`cloudtrace`, `logging`, `monitoring`, `bigquery`, `run`, `cloudbuild`, `pubsub`, `eventarc`, `cloudscheduler`, `firestore`) when preparing for `SHARED_REMOTE_SINK` or `CLOUD_OUTER_LOOP` deployments | `gcloud services list --enabled` confirms all required APIs |
 | **`G07`** | `P1` | **B. IAM & GCP APIs** | Verify Model Armor floor settings or prompt-injection screening readiness | `modelarmor.googleapis.com` enabled or local heuristic check ready |
 | **`G08`** | `P0` | **C. Workstation & Sign-In** | Install Python 3.12+ (`venv` support), Git (`git config user.name/email`), and GitHub CLI (`gh auth status`) or SSH/PAT credentials on workstation so Stage 1 can provision/validate the project's GitHub repository | `python3 --version` (`>= 3.12`), `git --version`, and `git config user.email` + `gh auth status` (or manual confirmation when user rules restrict `git`) |
 | **`G09`** | `P0` | **C. Workstation & Sign-In** | Install `gcloud` CLI and bind ADC + quota project (`gcloud auth login`, `gcloud config set project`, `gcloud auth application-default login`, `gcloud auth application-default set-quota-project`) | `gcloud config get-value project` matches `G01` |
 | **`G10`** | `P0` | **C. Workstation & Sign-In** | Install Google Antigravity (`v2.18.0+` Desktop App, CLI `agy` `v1.2.10+`, or IDE Extension) and sign in via **Use business account** (`2. Use a Google Cloud project` in CLI, never *Continue with Google*) | Verified plan and Project ID under `Settings > General > Account` or `/usage` |
-| **`G11`** | `P0` | **D. Toolkit Install & Doctor** | Install the A/SDLC v3.1 Toolkit (Pure Markdown Kit: copy `agents/*.md` and `skills/*` into `~/.gemini/config/` or `.agent/`; or Full Harness: `install_asdlc.sh --target antigravity`) | `agents/*.md` and `skills/*/SKILL.md` present in `~/.gemini/config/` or `.agent/` |
-| **`G12`** | `P0` | **D. Toolkit Install & Doctor** | Verify A/SDLC v3.1.1 installation health (Native Check: inspect installed `agents/*.md` and `skills/*/SKILL.md` via `read_file` to confirm `asdlc_version: "3.1.1"` and `read_file`/`write_file`/`edit_file` tools; or run `doctor_asdlc.py --show` if installed) | All 8 subagents and 5 core skills verified at `asdlc_version: "3.1.1"` (or `doctor_asdlc: OK`) |
+| **`G11`** | `P0` | **D. Toolkit Install & Doctor** | Install the A/SDLC v3.2 Toolkit (Pure Markdown Kit: copy `agents/*.md`, `skills/*`, and `CHECKSUMS.sha256` into `~/.gemini/config/`, ideally IT/MDM read-only `0755`/`0644`; or Full Harness: `install_asdlc.sh --target antigravity [--read-only]`) | `agents/*.md`, `skills/*/SKILL.md`, and `CHECKSUMS.sha256` present in `~/.gemini/config/` (and zero unauthorized reserved shadowing in `.agent/` or `.agents/`) |
+| **`G12`** | `P0` | **D. Toolkit Install & Doctor** | Verify A/SDLC v3.2.0 installation health & integrity (Native Check: confirm `asdlc_version: "3.2.0"`, run `shasum -a 256 -c CHECKSUMS.sha256` or `sha256sum -c CHECKSUMS.sha256` with `WARN` on drift/missing, and inspect `.agent/` / `.agents/` for reserved shadowing; or run `doctor_asdlc.py --show` if installed) | All 8 subagents and 5 core skills verified at `asdlc_version: "3.2.0"` with `CHECKSUMS_STATUS` (`VERIFIED` or logged `WARN`) |
 
 ---
 

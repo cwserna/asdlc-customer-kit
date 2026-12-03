@@ -1,6 +1,6 @@
 ---
 name: org-standards-builder
-asdlc_version: "3.1.1"
+asdlc_version: "3.2.0"
 distribution_tier: "customer-safe"
 description: >-
   Standalone Enterprise Organizational Standards Builder and Intranet Distiller

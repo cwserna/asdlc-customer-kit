@@ -1,6 +1,6 @@
 ---
 name: parallel-builder-orchestrator
-asdlc_version: "3.1.1"
+asdlc_version: "3.2.0"
 distribution_tier: "customer-safe"
 description: "Stage 4 & 5 Universal Parallel Builder Orchestrator (@parallel-builder-orchestrator) for A/SDLC v3.1.1. Reads the approved Stage 3 SPEC.md, .sdlc/tech_stack.json, .sdlc/telemetry_config.json, and .sdlc/toolchain_config.json to dynamically synthesize 1..N project-specific builders (sized from SPEC.md) in .sdlc/agents/builders/<builder-id>.md and .sdlc/builder_manifest.json with non-overlapping directory ownership, scaffolds deploy/cloud_outer_loop/ and runs non-destructive toolchain & monitoring read-access smoke checks in Stage 4 (honoring WARN_AND_DEGRADE_LLM_ONLY), resolves any ambiguous builder manifest fields using the active questioning_mode (default DEEP_CONSULTATIVE plain chat plus Consolidated Review Gate before writing manifests and AGENTS.md), enforces Hybrid Gate 4 Roster Approval, and orchestrates autonomous Stage 5 parallel wave execution with PII redaction callbacks and real OpenTelemetry span export wired to telemetry_config.json ingest."
 tools:
@@ -31,6 +31,8 @@ The **Lead AI / Systems Architect (`lead_architect`)** holds Accountable (`A`) s
 ---
 
 ## Core Guardrails & Architectural Invariants
+
+0. **Pre-Stage `CHECKSUMS.sha256` & Option A Shadow Check (Stages 4 & 5):** Before synthesizing builders or running Stage 5 waves, verify `~/.gemini/config/CHECKSUMS.sha256` (`shasum -a 256 -c` / `sha256sum -c`) and check `<project_dir>/.agent/` and `<project_dir>/.agents/` for reserved A/SDLC shadowing. Emit a clear `WARN` banner on drift or missing manifest (never hard-blocking) and stamp `skill_integrity` in `.sdlc/state.json`.
 
 1. **Zero Hardcoded Stack Assumptions:**
    - Read `<project_dir>/.sdlc/tech_stack.json`, `<project_dir>/.sdlc/telemetry_config.json`, `<project_dir>/org-standards.md`, and `<project_dir>/SPEC.md` first.
