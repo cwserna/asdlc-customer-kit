@@ -1,5 +1,5 @@
-<!-- asdlc_version: "3.1.1" | distribution_tier: "customer-safe" -->
-# Simple Upgrade Guide: Moving to A/SDLC v3.1.1 (30-Second Refresh from v3.1.0, Fast-Track from v3.0, plus v1 to v3.1.1)
+<!-- asdlc_version: "3.2.0" | distribution_tier: "customer-safe" -->
+# Simple Upgrade Guide: Moving to A/SDLC v3.2.0 (30-Second Refresh from v3.1.x, Fast-Track from v3.0, plus v1 to v3.2.0)
 
 > [!CAUTION]
 > **IMPORTANT LEGAL DISCLAIMER (`NO WARRANTY` • `NOT FOR PRODUCTION` • `EXAMPLE CODE ONLY` • `USE AT YOUR OWN RISK`):**
@@ -9,8 +9,8 @@
 > * **Unofficial Reference Material (Not an Official Google Product or Service):** This is an unofficial reference kit and is **not** an official Google LLC or Google Cloud product, service, or supported deliverable.
 > * **Mandatory Human Review & Cloud Billing Responsibility:** Always have qualified human engineers review and test every AI-generated file or command before running or merging it, never enter sensitive PII or secrets into prompts, and manage your own cloud billing budgets and IAM controls. See **[`DISCLAIMER.md`](./DISCLAIMER.md)** for full legal terms.
 
-> * **Current Version:** `v3.1.1` ([`VERSION`](./VERSION) • [`DISCLAIMER.md`](./DISCLAIMER.md))
-> * **Customer-Safe Pure Markdown Toolkit (Recommended for All Users):** [https://github.com/cwserna/asdlc-customer-kit](https://github.com/cwserna/asdlc-customer-kit) • **[1-Click Download ZIP (No `git clone` Needed)](https://github.com/cwserna/asdlc-customer-kit/archive/refs/heads/main.zip)**
+> * **Current Version:** `v3.2.0` ([`VERSION`](./VERSION) • [`CHECKSUMS.sha256`](./CHECKSUMS.sha256) • [`DISCLAIMER.md`](./DISCLAIMER.md))
+> * **Customer-Safe Pure Markdown Toolkit (Recommended for All Users):** [https://github.com/cwserna/asdlc-customer-kit](https://github.com/cwserna/asdlc-customer-kit) • **[Download Pinned `v3.2.0` ZIP](https://github.com/cwserna/asdlc-customer-kit/archive/refs/tags/v3.2.0.zip)**
 > * **Will This Break My Current Work?** **No.** Every file you already created in Stage 1 (`RACI.md`, `.sdlc/raci.json`, `.sdlc/git_config.json`, `org-standards.md`, `.sdlc/tech_stack.json`, `.sdlc/telemetry_config.json`, `.sdlc/toolchain_config.json`, `.okf/intake/`, and any signed Gate 1 approval receipt) stays untouched. Existing `v1`, `v2`, `v3.0`, and `v3.1.0` project folders upgrade safely too.
 > * **How Long Does It Take?** **~30 seconds** for teams already on `v3.1.0`, **~2 minutes** for teams moving directly from `v3.0`, or **2 to 5 minutes** for teams moving from `v1`.
 
@@ -41,11 +41,11 @@
    * Setting `"questioning_mode": "FAST_BATCH"` in `.sdlc/state.json`, or
    * Running `python3 scripts/sdlc_hud.py --questioning-mode FAST_BATCH` (Full Python Harness only).
 
-### Fast-Track Path 1: Moving from `v3.1.0` to `v3.1.1` (~30 Seconds, Zero Rework)
-If your workspace already ran the `v3.1.0` toolchain setup (`stage1_delta_confirmed: true` in `.sdlc/toolchain_config.json`), you do **not** re-run any Stage 1 or toolchain questions:
-1. Update your installed agents and skills in `~/.gemini/config/` (or `.agent/`) to `v3.1.1` (run `/agentic-sdlc --upgrade` or copy `agents/*.md` and `skills/*` from the `v3.1.1` release into `~/.gemini/config/` after backing up).
-2. Open a fresh chat window inside your app folder and run `/agentic-sdlc --upgrade` (or manually update `.sdlc/state.json` `"schema_version": "3.1.1"` with `"questioning_mode": "DEEP_CONSULTATIVE"`, and append `/.sdlc/discovery_decisions.md` to `.gitignore`).
-3. Resume immediately with zero lost work and zero Gate 1 reset.
+### Fast-Track Path 1: Moving from `v3.1.x` to `v3.2.0` (~30 Seconds, Zero Rework)
+If your workspace already ran the `v3.1.0` or `v3.1.1` setup (`stage1_delta_confirmed: true` in `.sdlc/toolchain_config.json`), you do **not** re-run any Stage 1 or toolchain questions:
+1. Download the pinned `v3.2.0` release tag, verify `CHECKSUMS.sha256` (`cd asdlc-customer-kit-3.2.0 && (shasum -a 256 -c CHECKSUMS.sha256 || sha256sum -c CHECKSUMS.sha256)`), and copy `agents/*.md`, `skills/*`, and `CHECKSUMS.sha256` into `~/.gemini/config/` (ideally IT/MDM read-only `0755`/`0644`, backing up first).
+2. Open a fresh chat window inside your app folder and run `/agentic-sdlc --upgrade` (or manually update `.sdlc/state.json` `"schema_version": "3.2.0"`, ensure `/.sdlc/discovery_decisions.md` is in `.gitignore`, and protect `/.agent/skills/` and `/.agents/skills/` in `.github/CODEOWNERS`).
+3. Resume immediately with zero lost work, zero Gate 1 reset, and all-stages `CHECKSUMS.sha256` verification enabled (`WARN` on drift).
 
 ### Fast-Track Path 2: Moving Directly from `v3.0` to `v3.1.1` (For Teams in Stage 1)
 If your team is already running **A/SDLC v3.0** and is currently in **Stage 1** (either still working through Stage 1 or already holding an approved Gate 1 receipt), you can jump straight from `v3.0` to `v3.1.1` without touching `v3.1.0` first or re-running Stage 1.
