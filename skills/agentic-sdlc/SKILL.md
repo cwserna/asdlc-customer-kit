@@ -327,6 +327,8 @@ When operating in Pure Markdown Zero-Script mode, write these exact canonical JS
 
 ## Step-by-Step Execution Runbook
 
+> **Firm-wide standards first (`org-standards.md`, Stage 1 exit criterion 5, ask before writing):** A firm-wide standard already exists at `/root/handoffs/org-standards.md`, mirrored in `cwserna/asdlc-customer-kit` at `templates/org-standards.md`. Before authoring any project `org-standards.md`, ASK the user in plain chat, one question: use the firm-wide standard as this project's baseline, or write a project-specific one. Recommend the firm-wide standard. If accepted, copy it verbatim to the project root, keep its version and amendment log, and record any project override in section 10 with the rule number, the replacement, and the reason. Never silently write a fresh project file while a firm standard exists, and never fork it without an amendment entry.
+
 > **Mandatory Stage Guard Before Any Deliverable (`asdlc_guard.py`, every stage, non-negotiable):**
 > Run `asdlc_guard.py --project <dir> --stage <N>` before authoring or presenting any stage deliverable, and again before reporting a stage as complete or awaiting sign-off.
 > - A stage exit is a **signed receipt**, never a conversation. Chat answers, template files, and a `status` string are not progress.
